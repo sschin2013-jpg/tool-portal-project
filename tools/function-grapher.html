@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Function grapher &mdash; Tool Portal</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/theme.js"></script>
+  <script src="../js/expression.js" defer></script>
+  <script src="../js/grapher.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="../index.html">Tool Portal</a>
+    <button type="button" id="theme-toggle" class="theme-toggle">Switch to dark theme</button>
+  </header>
+
+  <main>
+    <a class="back-link" href="../index.html">&larr; Back to all tools</a>
+    <h1>Function grapher</h1>
+    <p class="intro">Type a formula that uses x and see its graph. Drag the graph to move it. Scroll, pinch, or use the buttons to zoom.</p>
+
+    <form id="formula-form" class="formula-form" novalidate>
+      <label for="formula">Formula: y =</label>
+      <input id="formula" type="text" value="x^2 - 3" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="error">
+      <button type="submit" class="button">Graph</button>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+
+    <p class="examples">
+      <span>Try:</span>
+      <button type="button" class="button" data-formula="x^2 - 3">x^2 - 3</button>
+      <button type="button" class="button" data-formula="sin(x)">sin(x)</button>
+      <button type="button" class="button" data-formula="1/x">1/x</button>
+      <button type="button" class="button" data-formula="2x + 1">2x + 1</button>
+    </p>
+
+    <div class="graph-controls">
+      <button type="button" id="zoom-in" class="button">Zoom in</button>
+      <button type="button" id="zoom-out" class="button">Zoom out</button>
+      <button type="button" id="reset-view" class="button">Reset view</button>
+    </div>
+
+    <canvas id="graph" tabindex="0" aria-label="Graph of your formula. Use arrow keys to move, plus and minus to zoom, and 0 to reset the view."></canvas>
+    <p id="note" class="note" role="status"></p>
+
+    <p class="hint">
+      You can use <strong>x</strong>, the numbers <strong>pi</strong> and <strong>e</strong>,
+      the signs <strong>+ &minus; * / ^</strong>, brackets, and the functions
+      <strong>sin, cos, tan, sqrt, abs, ln, log, exp</strong>.
+      Write <strong>2x</strong> or <strong>2*x</strong> for 2 times x.
+      Angles are in radians, <strong>ln</strong> is the natural logarithm, and <strong>log</strong> is base 10.
+    </p>
+  </main>
+</body>
+</html>

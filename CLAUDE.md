@@ -10,13 +10,16 @@
 Update this section as files are added.
 
 ```
-/                    repository root
-├── CLAUDE.md        this file
-├── index.html       portal homepage (list of tool cards)
-├── css/styles.css   shared styles and light/dark theme colors
-├── js/theme.js      light/dark theme toggle, used by every page
-└── tools/           one page per tool
-    └── tool-1.html  placeholder tool ("coming soon")
+/                              repository root
+├── CLAUDE.md                  this file
+├── index.html                 portal homepage (list of tool cards)
+├── css/styles.css             shared styles and light/dark theme colors
+├── js/
+│   ├── theme.js               light/dark theme toggle, used by every page
+│   ├── expression.js          reads a typed formula and turns it into a function (no eval)
+│   └── grapher.js             function grapher: drawing, zoom, and move
+└── tools/                     one page per tool
+    └── function-grapher.html  the function grapher
 ```
 
 ## Key Requirements
@@ -38,7 +41,7 @@ A portal where students try small Math / Physics web tools.
 ### Phases
 1. **Phase 1:** the portal plus its first tool, a function grapher (type a formula like `y = x^2 - 3`, see its graph, zoom and pan).
    - [x] Portal homepage with a placeholder "Tool 1 — coming soon" card; opening it and going back works.
-   - [ ] Build the function grapher and replace the placeholder.
+   - [x] Build the function grapher and replace the placeholder. One formula at a time; zoom and move with buttons, mouse wheel, pinch, drag, and keyboard.
 2. **Phase 2:** more tools. Not planned yet.
 
 ## Rules for Claude
