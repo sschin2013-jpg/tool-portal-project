@@ -20,6 +20,20 @@ The repository is nearly empty for now. Update this section as files are added.
 2. Users can toggle between a light and a dark theme. The default is the light theme.
 3. Text must stay easy to read, with good contrast, in both the light and the dark theme.
 
+## Feature Plan
+
+A portal where students try small Math / Physics web tools.
+
+### Portal structure
+- **Homepage (`index.html`):** title, one-line intro, theme toggle, and a list of tool cards.
+- **Opening a tool:** click a tool's card on the homepage. Each tool is its own page under `tools/`.
+- **Getting back:** every tool page has a "Back to all tools" link and the site title in the header, both leading to the homepage.
+- **Adding a tool later:** create one new page in `tools/` and add one card for it on the homepage. Nothing else needs to change.
+
+### Phases
+1. **Phase 1:** the portal plus its first tool, a function grapher (type a formula like `y = x^2 - 3`, see its graph, zoom and pan).
+2. **Phase 2:** more tools. Not planned yet.
+
 ## Rules for Claude
 
 - Explain technical terms in plain language.
