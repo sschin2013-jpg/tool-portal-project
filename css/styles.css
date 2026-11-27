@@ -1,0 +1,161 @@
+/* Shared styles for every page. Simple and neutral on purpose; visual design comes later. */
+
+/* Theme colors. Light is the default; dark applies when <html data-theme="dark">. */
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #4a4a4a;
+  --surface: #f4f4f4;
+  --border: #bdbdbd;
+  --link: #0b57d0;
+  --focus: #0b57d0;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --text: #eeeeee;
+  --text-muted: #bdbdbd;
+  --surface: #1e1e1e;
+  --border: #555555;
+  --link: #8ab4f8;
+  --focus: #8ab4f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--link);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Header: site title on the left, theme toggle on the right. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem max(1rem, calc((100% - 60rem) / 2 + 1rem));
+  border-bottom: 1px solid var(--border);
+}
+
+.site-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-title:hover {
+  text-decoration: underline;
+}
+
+.theme-toggle {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--text-muted);
+}
+
+/* Page body */
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.intro {
+  color: var(--text-muted);
+  max-width: 40rem;
+}
+
+.back-link {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+}
+
+/* Tool cards: one column on phones, more columns as the screen gets wider. */
+.tool-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-card {
+  display: block;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.tool-card:hover {
+  border-color: var(--text-muted);
+}
+
+.tool-card-title {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--link);
+}
+
+.tool-card-note {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 600px) {
+  .tool-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .tool-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}

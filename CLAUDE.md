@@ -7,11 +7,16 @@
 
 ## Project Structure
 
-The repository is nearly empty for now. Update this section as files are added.
+Update this section as files are added.
 
 ```
-/                  repository root
-└── CLAUDE.md      this file
+/                    repository root
+├── CLAUDE.md        this file
+├── index.html       portal homepage (list of tool cards)
+├── css/styles.css   shared styles and light/dark theme colors
+├── js/theme.js      light/dark theme toggle, used by every page
+└── tools/           one page per tool
+    └── tool-1.html  placeholder tool ("coming soon")
 ```
 
 ## Key Requirements
@@ -32,6 +37,8 @@ A portal where students try small Math / Physics web tools.
 
 ### Phases
 1. **Phase 1:** the portal plus its first tool, a function grapher (type a formula like `y = x^2 - 3`, see its graph, zoom and pan).
+   - [x] Portal homepage with a placeholder "Tool 1 — coming soon" card; opening it and going back works.
+   - [ ] Build the function grapher and replace the placeholder.
 2. **Phase 2:** more tools. Not planned yet.
 
 ## Rules for Claude
